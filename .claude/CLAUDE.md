@@ -9,6 +9,7 @@
 ## Security
 - Issues JWT (RS256) on login, signed with a private key.
 - Passwords hashed with BCrypt.
+- All endpoints except register and login require `Authorization: Bearer <token>`; the JWT is validated (signature, `exp`, `iss`) with the RS256 public key derived from the private key, and the userId is taken from `sub`.
 
 ## Active Tech Stack
 - **Backend:** Java 25, Spring Boot 4.x, Maven
